@@ -5,11 +5,9 @@ $resposta = null;
  if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $valorConta = floatval($_POST['valor_conta']) ?? "";
     $numeroPessoas = intval($_POST['numero_pessoas']) ?? "";
-    var_dump(is_float($valorConta));
-    var_dump(is_int($numeroPessoas));
     if(is_float($valorConta)){
         if(is_int($numeroPessoas) && $numeroPessoas !== 0){
-            $valorPorPessoa = $valorConta / $numeroPessoas; 
+            $valorPorPessoa = number_format($valorConta / $numeroPessoas, 2); 
             $resposta =  "Cada pessoas irá pagar: R$ $valorPorPessoa";
         }else{
             $erro = "Digite o formulário corretamente";
@@ -31,7 +29,7 @@ $resposta = null;
     
     <h1>Conta do Restaurante: </h1>
     <?php if($erro){
-        echo "<p>$erro</p>";
+        echo "<p style='color:red'>$erro</p>";
     }?>
     <form action="" method="post">
         <div>
